@@ -1,5 +1,7 @@
 # SiteSafe – Structural Failure Inspector (full app)
 
+**Live demo:** [https://sitesafe-5oqc.onrender.com/](https://sitesafe-5oqc.onrender.com/)
+
 Flask + SQLite backend, vanilla HTML/CSS/JS frontend (installable PWA, offline queue).
 
 ## Run
