@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b3d6b">
+<title>SiteSafe</title><link rel="stylesheet" href="css/style.css"><link rel="manifest" href="manifest.json"></head><body>
+<header><h1>🏗 SiteSafe</h1><nav id="nav"></nav><span id="net" class="net"></span></header><main>
+<section id="dash"><div class="grid" id="kpis"></div><div class="card"><h3>Open critical / high items</h3><div id="dashList"></div></div>
+<div class="card"><h3>Settings</h3><div class="grid"><div><label>Project</label><input id="proj"></div><div><label>Inspector</label><input id="insp"></div><div><label>Registration no.</label><input id="reg"></div><div><label>Access token (if server requires)</label><input id="tok" type="password"></div></div>
+<button class="p" onclick="saveSettings()">Save</button><span id="eng" class="conf"></span><div id="queueInfo" class="warn" style="display:none"></div></div>
+<div class="warn">Decision-support tool only. Detection, classification and risk ratings must be verified by a registered professional engineer (ECSA) before action.</div></section>
+
+<section id="elem"><div class="card"><h3>Elements &amp; beam calculator</h3><div class="grid">
+<div><label>Element ID</label><input id="calcEl" placeholder="B-12 L2 C-4"></div><div><label>Type</label><select id="calcType"><option>Beam</option><option>Column</option><option>Slab</option><option>Wall</option><option>Foundation</option><option>Roof / truss</option><option>Steel member</option></select></div>
+<div><label>Span L (m)</label><input id="L" type="number" value="5" step=".1"></div><div><label>UDL w (kN/m)</label><input id="w" type="number" value="10"></div><div><label>Point load P (kN)</label><input id="P" type="number" value="20"></div><div><label>P position a (m)</label><input id="a" type="number" value="2.5" step=".1"></div>
+<div><label>Width b (mm)</label><input id="bb" type="number" value="230"></div><div><label>Depth h (mm)</label><input id="hh" type="number" value="450"></div><div><label>E (GPa)</label><input id="E" type="number" value="30"></div><div><label>Limit stress (MPa)</label><input id="fy" type="number" value="25"></div><div><label>Deflection limit L/…</label><input id="dl" type="number" value="250"></div></div>
+<button class="p" onclick="calcBeam()">Calculate &amp; save to element</button><div id="calcOut"></div><img id="chartImg" class="full"><img id="stressImg"></div>
+<div class="card"><h3>Element register</h3><button class="s" onclick="loadElems()">Refresh</button><div id="elemList"></div></div><div id="elemDetail"></div></section>
+
+<section id="scan"><div class="card"><h3>1. Upload photos (several at once)</h3><input type="file" accept="image/*" multiple id="files" onchange="addFiles(this)" hidden><button class="p" onclick="$('files').click()">📷 Add photos</button><button class="s" onclick="detectAll()">🔍 Detect all</button><button class="s" onclick="saveAll()">💾 Save all</button><div id="strip" class="strip"></div></div>
+<div class="card" id="work" style="display:none"><h3>2. Finding <span id="fno"></span></h3><div class="grid"><div><label>Reference object size (mm): ruler, coin, crack card</label><input id="refmm" type="number" value="100"></div>
+<div><label>Mode</label><select id="mode"><option value="ref">A. 2 points on reference</option><option value="w">B. 2 points across defect width (manual)</option><option value="len">C. Trace length (manual)</option></select></div></div>
+<button class="s" onclick="resetMode()">Clear mode</button><button class="p" onclick="detect1()">🔍 Detect failures (server)</button>
+<div class="two"><canvas id="img" width="700" height="450"></canvas><img id="annImg" class="ann" style="display:none"></div><div id="meas" class="grid"></div></div>
+<div class="card" id="form" style="display:none"><h3>3. Details &amp; failure types</h3><div class="grid">
+<div><label>Element ID</label><input id="el" list="elList"><datalist id="elList"></datalist></div><div><label>Element type</label><select id="et"><option>Beam</option><option>Column</option><option>Slab</option><option>Wall</option><option>Foundation</option><option>Roof / truss</option><option>Steel member</option></select></div>
+<div><label>Growing vs previous?</label><select id="grow"><option value="">No / unknown</option><option value="1">Yes</option></select></div><div><label>Weather</label><input id="wx"></div><div><label>Load on structure</label><input id="ld"></div><div><label>Assigned to</label><input id="asg"></div><div><label>Deadline</label><input id="dead" type="date"></div></div>
+<label>Failure types (ticked = saved)</label><div id="types" class="types"></div><label>Notes</label><textarea id="notes" rows="2"></textarea>
+<button class="s" onclick="voice()">🎤 Voice note</button><button class="s" onclick="getGPS()">📍 GPS</button><span id="gps"></span>
+<div><label>Signature</label><canvas id="sig" width="300" height="100"></canvas><button class="s" onclick="sc.clearRect(0,0,300,100)">Clear</button></div>
+<button class="p" onclick="saveCurrent()">Save this finding</button></div><div id="advice"></div></section>
+
+<section id="reg_"><div class="card"><h3>Defect register</h3><div class="grid"><div><label>Status</label><select id="fs" onchange="renderReg()"><option value="">All</option><option>Open</option><option>In Progress</option><option>Closed</option></select></div><div><label>Risk</label><select id="fr" onchange="renderReg()"><option value="">All</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select></div></div>
+<button class="p" onclick="dlf('/api/reports/register.xlsx')">Excel</button><button class="s" onclick="dlf('/api/reports/register.csv')">CSV</button><div style="overflow:auto"><table id="regT"></table></div></div>
+<div class="card"><h3>Trend graph</h3><select id="trEl" onchange="trend()"></select><img id="trImg" class="full"></div></section>
+
+<section id="rep"><div class="card"><h3>Daily inspection report (PDF)</h3><div class="grid"><div><label>Date</label><input type="date" id="rd"></div></div><button class="p" onclick="dailyPdf()">Download PDF</button></div></section>
+<section id="lib"><div class="card"><h3>Structural failure guide</h3><input id="q" placeholder="Search…" oninput="renderLib()"><div id="libOut"></div></div></section>
+<section id="chk"><div class="card"><h3>Compliance checklist</h3><select id="cl" onchange="renderChk()"></select><div id="chkOut"></div><label>Signed by</label><input id="chkSign"><button class="p" onclick="saveChk()">Save</button><button class="s" onclick="chkPdf()">PDF</button></div></section>
+</main><script src="js/app.js"></script></body></html>

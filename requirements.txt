@@ -1,0 +1,14 @@
+flask>=3.0
+flask-cors
+numpy
+scipy
+scikit-image
+pillow
+matplotlib
+reportlab
+openpyxl
+qrcode[pil]
+requests
+gunicorn
+# V2 AI (optional, large): uncomment
+# ultralytics

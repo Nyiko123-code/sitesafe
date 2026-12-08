@@ -1,0 +1,10 @@
+path: ../data/dataset
+train: images/train
+val: images/val
+names:
+  0: crack
+  1: spalling
+  2: exposed_rebar
+  3: efflorescence
+  4: honeycomb
+  5: rust
