@@ -13,8 +13,8 @@ def create_app():
         if config.API_TOKEN and request.path.startswith("/api/") and request.headers.get("X-Token")!=config.API_TOKEN \
            and request.args.get("token")!=config.API_TOKEN:
             return jsonify(error="unauthorised"),401
-    from .routes import core, findings, reports
-    for m in (core,findings,reports): app.register_blueprint(m.bp)
+    from .routes import core, findings, reports, audio
+    for m in (core,findings,reports,audio): app.register_blueprint(m.bp)
     @app.route("/")
     def index(): return app.send_static_file("index.html")
     @app.errorhandler(Exception)

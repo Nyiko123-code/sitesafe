@@ -10,7 +10,10 @@ CREATE TABLE IF NOT EXISTS checklists(name TEXT PRIMARY KEY,ticks TEXT,signed_by
 def conn():
     c=sqlite3.connect(config.DB_PATH); c.row_factory=sqlite3.Row; return c
 def init_db():
-    with conn() as c: c.executescript(SCHEMA)
+    with conn() as c:
+        c.executescript(SCHEMA)
+        if "audio" not in [r[1] for r in c.execute("PRAGMA table_info(findings)")]:
+            c.execute("ALTER TABLE findings ADD COLUMN audio TEXT")
 def q(sql,args=(),one=False):
     with conn() as c:
         rows=[dict(r) for r in c.execute(sql,args).fetchall()]

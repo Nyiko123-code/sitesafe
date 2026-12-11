@@ -22,7 +22,7 @@
 <div><label>Element ID</label><input id="el" list="elList"><datalist id="elList"></datalist></div><div><label>Element type</label><select id="et"><option>Beam</option><option>Column</option><option>Slab</option><option>Wall</option><option>Foundation</option><option>Roof / truss</option><option>Steel member</option></select></div>
 <div><label>Growing vs previous?</label><select id="grow"><option value="">No / unknown</option><option value="1">Yes</option></select></div><div><label>Weather</label><input id="wx"></div><div><label>Load on structure</label><input id="ld"></div><div><label>Assigned to</label><input id="asg"></div><div><label>Deadline</label><input id="dead" type="date"></div></div>
 <label>Failure types (ticked = saved)</label><div id="types" class="types"></div><label>Notes</label><textarea id="notes" rows="2"></textarea>
-<button class="s" onclick="voice()">🎤 Voice note</button><button class="s" onclick="getGPS()">📍 GPS</button><span id="gps"></span>
+<button class="s" onclick="voice()">🎤 Record voice note</button><button class="s" onclick="getGPS()">📍 GPS</button><span id="gps"></span>
 <div><label>Signature</label><canvas id="sig" width="300" height="100"></canvas><button class="s" onclick="sc.clearRect(0,0,300,100)">Clear</button></div>
 <button class="p" onclick="saveCurrent()">Save this finding</button></div><div id="advice"></div></section>
 
@@ -33,4 +33,4 @@
 <section id="rep"><div class="card"><h3>Daily inspection report (PDF)</h3><div class="grid"><div><label>Date</label><input type="date" id="rd"></div></div><button class="p" onclick="dailyPdf()">Download PDF</button></div></section>
 <section id="lib"><div class="card"><h3>Structural failure guide</h3><input id="q" placeholder="Search…" oninput="renderLib()"><div id="libOut"></div></div></section>
 <section id="chk"><div class="card"><h3>Compliance checklist</h3><select id="cl" onchange="renderChk()"></select><div id="chkOut"></div><label>Signed by</label><input id="chkSign"><button class="p" onclick="saveChk()">Save</button><button class="s" onclick="chkPdf()">PDF</button></div></section>
-</main><script src="js/app.js"></script></body></html>
+</main><script src="js/app.js"></script><script src="js/audio.js"></script></body></html>
