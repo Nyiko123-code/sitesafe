@@ -1,7 +1,8 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b3d6b">
-<title>SiteSafe</title><link rel="stylesheet" href="css/style.css"><link rel="manifest" href="manifest.json"></head><body>
+<title>SiteSafe</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/mobile.css"><link rel="manifest" href="manifest.json"></head><body class="home">
 <header><h1>🏗 SiteSafe</h1><nav id="nav"></nav><span id="net" class="net"></span></header><main>
-<section id="dash"><div class="grid" id="kpis"></div><div class="card"><h3>Open critical / high items</h3><div id="dashList"></div></div>
+<section id="dash"><div class="hero"><button class="start" onclick="startInspection()">📷 Start New Inspection</button><button class="viewr" onclick="go('reg_')">📋 View Reports</button></div>
+<div class="grid" id="kpis"></div><div class="card"><h3>Open critical / high items</h3><div id="dashList"></div></div>
 <div class="card"><h3>Settings</h3><div class="grid"><div><label>Project</label><input id="proj"></div><div><label>Inspector</label><input id="insp"></div><div><label>Registration no.</label><input id="reg"></div><div><label>Access token (if server requires)</label><input id="tok" type="password"></div></div>
 <button class="p" onclick="saveSettings()">Save</button><span id="eng" class="conf"></span><div id="queueInfo" class="warn" style="display:none"></div></div>
 <div class="warn">Decision-support tool only. Detection, classification and risk ratings must be verified by a registered professional engineer (ECSA) before action.</div></section>
@@ -13,7 +14,7 @@
 <button class="p" onclick="calcBeam()">Calculate &amp; save to element</button><div id="calcOut"></div><img id="chartImg" class="full"><img id="stressImg"></div>
 <div class="card"><h3>Element register</h3><button class="s" onclick="loadElems()">Refresh</button><div id="elemList"></div></div><div id="elemDetail"></div></section>
 
-<section id="scan"><div class="card"><h3>1. Upload photos (several at once)</h3><input type="file" accept="image/*" multiple id="files" onchange="addFiles(this)" hidden><button class="p" onclick="$('files').click()">📷 Add photos</button><button class="s" onclick="detectAll()">🔍 Detect all</button><button class="s" onclick="saveAll()">💾 Save all</button><div id="strip" class="strip"></div></div>
+<section id="scan"><div class="card"><h3>1. Take or upload photos</h3><input type="file" accept="image/*" capture="environment" id="cam" onchange="addFiles(this)" hidden><input type="file" accept="image/*" multiple id="files" onchange="addFiles(this)" hidden><button class="p" onclick="$('cam').click()">📷 Take photo</button><button class="s" onclick="$('files').click()">🖼 From gallery</button><button class="s" onclick="detectAll()">🔍 Detect all</button><button class="s" onclick="saveAll()">💾 Save all</button><div id="strip" class="strip"></div></div>
 <div class="card" id="work" style="display:none"><h3>2. Finding <span id="fno"></span></h3><div class="grid"><div><label>Reference object size (mm): ruler, coin, crack card</label><input id="refmm" type="number" value="100"></div>
 <div><label>Mode</label><select id="mode"><option value="ref">A. 2 points on reference</option><option value="w">B. 2 points across defect width (manual)</option><option value="len">C. Trace length (manual)</option></select></div></div>
 <button class="s" onclick="resetMode()">Clear mode</button><button class="p" onclick="detect1()">🔍 Detect failures (server)</button>
@@ -33,4 +34,4 @@
 <section id="rep"><div class="card"><h3>Daily inspection report (PDF)</h3><div class="grid"><div><label>Date</label><input type="date" id="rd"></div></div><button class="p" onclick="dailyPdf()">Download PDF</button></div></section>
 <section id="lib"><div class="card"><h3>Structural failure guide</h3><input id="q" placeholder="Search…" oninput="renderLib()"><div id="libOut"></div></div></section>
 <section id="chk"><div class="card"><h3>Compliance checklist</h3><select id="cl" onchange="renderChk()"></select><div id="chkOut"></div><label>Signed by</label><input id="chkSign"><button class="p" onclick="saveChk()">Save</button><button class="s" onclick="chkPdf()">PDF</button></div></section>
-</main><a href="https://forms.gle/3FKvv9f8BqYTP3pg6" target="_blank" rel="noopener" style="position:fixed;right:12px;bottom:12px;z-index:50;background:#0b3d6b;color:#fff;padding:10px 14px;border-radius:24px;font-size:14px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.35)">💬 Send feedback</a><script src="js/app.js"></script><script src="js/audio.js"></script></body></html>
+</main><a href="https://forms.gle/3FKvv9f8BqYTP3pg6" target="_blank" rel="noopener" style="position:fixed;right:12px;bottom:12px;z-index:50;background:#0b3d6b;color:#fff;padding:10px 14px;border-radius:24px;font-size:14px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.35)">💬 Send feedback</a><script src="js/app.js"></script><script src="js/audio.js"></script><script src="js/ux.js"></script></body></html>
